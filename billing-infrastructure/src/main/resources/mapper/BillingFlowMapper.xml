@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.acme.billing.infrastructure.persistence.mapper.BillingFlowMapper">
+    <insert id="insert" parameterType="com.acme.billing.infrastructure.persistence.dataobject.BillingFlowDO">
+        INSERT INTO billing_flow (
+            id,
+            msg_id,
+            account_id,
+            amount,
+            biz_type,
+            biz_id,
+            create_time,
+            receive_time
+        ) VALUES (
+            #{id},
+            #{msgId},
+            #{accountId},
+            #{amount},
+            #{bizType},
+            #{bizId},
+            #{createTime},
+            #{receiveTime}
+        )
+    </insert>
+
+    <insert id="insertBatch">
+        INSERT INTO billing_flow (
+            id,
+            msg_id,
+            account_id,
+            amount,
+            biz_type,
+            biz_id,
+            create_time,
+            receive_time
+        ) VALUES
+        <foreach collection="list" item="item" separator=",">
+            (
+                #{item.id},
+                #{item.msgId},
+                #{item.accountId},
+                #{item.amount},
+                #{item.bizType},
+                #{item.bizId},
+                #{item.createTime},
+                #{item.receiveTime}
+            )
+        </foreach>
+    </insert>
+</mapper>

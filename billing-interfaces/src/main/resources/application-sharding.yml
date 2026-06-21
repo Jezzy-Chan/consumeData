@@ -1,0 +1,64 @@
+mode:
+  type: Standalone
+
+dataSources:
+  ds_0:
+    dataSourceClassName: com.zaxxer.hikari.HikariDataSource
+    driverClassName: com.mysql.cj.jdbc.Driver
+    jdbcUrl: jdbc:mysql://127.0.0.1:3306/DB_00?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&rewriteBatchedStatements=true
+    username: root
+    password: root
+    maximumPoolSize: 64
+    minimumIdle: 16
+  ds_1:
+    dataSourceClassName: com.zaxxer.hikari.HikariDataSource
+    driverClassName: com.mysql.cj.jdbc.Driver
+    jdbcUrl: jdbc:mysql://127.0.0.1:3306/DB_01?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&rewriteBatchedStatements=true
+    username: root
+    password: root
+    maximumPoolSize: 64
+    minimumIdle: 16
+  ds_2:
+    dataSourceClassName: com.zaxxer.hikari.HikariDataSource
+    driverClassName: com.mysql.cj.jdbc.Driver
+    jdbcUrl: jdbc:mysql://127.0.0.1:3306/DB_02?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&rewriteBatchedStatements=true
+    username: root
+    password: root
+    maximumPoolSize: 64
+    minimumIdle: 16
+  ds_3:
+    dataSourceClassName: com.zaxxer.hikari.HikariDataSource
+    driverClassName: com.mysql.cj.jdbc.Driver
+    jdbcUrl: jdbc:mysql://127.0.0.1:3306/DB_03?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&rewriteBatchedStatements=true
+    username: root
+    password: root
+    maximumPoolSize: 64
+    minimumIdle: 16
+
+rules:
+  - !SHARDING
+    tables:
+      billing_flow:
+        actualDataNodes: "ds_${0..3}.billing_flow_${202601..202612}_${['00','01','02','03','04','05','06','07','08','09','10','11','12','13','14','15','16','17','18','19','20','21','22','23','24','25','26','27','28','29','30','31']}"
+        databaseStrategy:
+          standard:
+            shardingColumn: account_id
+            shardingAlgorithmName: account-db-inline
+        tableStrategy:
+          complex:
+            shardingColumns: account_id,create_time
+            shardingAlgorithmName: billing-flow-month-hash-table
+    shardingAlgorithms:
+      account-db-inline:
+        type: INLINE
+        props:
+          algorithm-expression: ds_${account_id % 4}
+          allow-range-query-with-inline-sharding: true
+      billing-flow-month-hash-table:
+        type: CLASS_BASED
+        props:
+          strategy: COMPLEX
+          algorithmClassName: com.acme.billing.infrastructure.sharding.BillingMonthHashTableShardingAlgorithm
+
+props:
+  sql-show: false

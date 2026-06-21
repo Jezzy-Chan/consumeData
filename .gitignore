@@ -1,0 +1,21 @@
+# Maven build output
+**/target/
+*.jar
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# Runtime / WAL files
+**/billing-wal/
+*.wal
+
+# Compiled classes (safety net outside target/)
+*.class
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db

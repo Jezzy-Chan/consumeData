@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: billing-center
+  datasource:
+    driver-class-name: org.apache.shardingsphere.driver.ShardingSphereDriver
+    url: jdbc:shardingsphere:classpath:application-sharding.yml
+
+server:
+  port: ${SERVER_PORT:8080}
+
+rocketmq:
+  name-server: ${ROCKETMQ_NAME_SERVER:127.0.0.1:9876}
+
+billing:
+  mq:
+    enabled: ${BILLING_MQ_ENABLED:false}
+    topic: ${BILLING_MQ_TOPIC:billing-flow-topic}
+    consumer-group: ${BILLING_MQ_CONSUMER_GROUP:billing-flow-persist-consumer}
+    tags: ${BILLING_MQ_TAGS:*}
+  snowflake:
+    data-center-id: ${SNOWFLAKE_DATA_CENTER_ID:0}
+    worker-id: ${SNOWFLAKE_WORKER_ID:0}
+
+mybatis:
+  mapper-locations: classpath*:mapper/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+
+management:
+  health:
+    db:
+      enabled: ${MANAGEMENT_HEALTH_DB_ENABLED:false}
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
